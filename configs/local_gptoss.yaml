@@ -1,0 +1,12 @@
+# Main local LLM: gpt-oss:20b via Ollama on an RTX 5080 (16 GB). No cloud API. See README section 6.
+# Start the server first:  OLLAMA_CONTEXT_LENGTH=16384 OLLAMA_NUM_PARALLEL=1 ollama serve
+# Use with:  f1strat <command> --config configs/local_gptoss.yaml
+agent:
+  provider: openai_compatible
+  model: gpt-oss:20b
+  base_url: http://localhost:11434/v1
+  # gpt-oss always reasons before answering. At the default ("medium") the direct baseline used all
+  # 8000 output tokens thinking and never answered. "low" keeps both LLM methods within budget and fast.
+  # Same setting for both methods; report it. Ablation: --set agent.extra_params.reasoning_effort=medium
+  extra_params:
+    reasoning_effort: low
