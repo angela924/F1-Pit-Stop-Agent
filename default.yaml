@@ -1,0 +1,64 @@
+# Default experiment configuration.
+# Every value here can be overridden from the CLI (see `f1strat --help`).
+
+race:
+  # Main race: 2024 Bahrain GP (57 laps). FIA race-control log: rain risk 0 %, no SC / VSC / red flag;
+  # local yellows only (lap 1 incident, ~lap 9-10); all 20 cars finished. Nobody raced the MEDIUM,
+  # so the decision space becomes SOFT/HARD automatically (see model.min_laps_per_compound).
+  circuit: Bahrain            # FastF1 event name, e.g. "Bahrain", "Silverstone", "United States"
+  year: 2024
+  driver: null                # null = replay every classified driver with a clean dry race
+  total_laps: null            # null = read from data
+  dry_compounds: [SOFT, MEDIUM, HARD]
+  require_two_compounds: true # FIA dry-race rule: at least two different dry compounds
+
+data:
+  source: fastf1              # fastf1 | openf1 | synthetic
+  cache_dir: data/cache
+  processed_dir: data/processed
+  # Laps excluded from model fitting
+  drop_pit_in_out_laps: true
+  drop_first_lap: true
+  drop_non_green_laps: true   # fitting only: drop SC / VSC / red AND local-yellow laps (TrackStatus != "1")
+                              # (the replay skips only SC / VSC / red laps; yellows stay in)
+  outlier_iqr_k: 3.0          # drop laps slower than Q3 + k*IQR within a stint
+
+model:
+  degradation: quadratic      # linear | quadratic
+  fuel_effect: fit            # "fit" or a fixed number in s/lap of fuel burned (e.g. 0.06)
+  driver_offsets: true        # per-driver pace offset (fixed effect)
+  pit_loss: auto              # "auto" = estimate from data, or seconds (e.g. 20.5)
+  min_laps_per_compound: 30   # compounds with fewer clean race laps are removed from the decision space
+  max_stint_laps: auto        # "auto" = longest observed tyre age per compound + stint_cap_margin
+                              # (no extrapolation of the degradation curve far beyond the data),
+                              # or a dict, e.g. {SOFT: 30, MEDIUM: 42, HARD: 55}
+  stint_cap_margin: 3
+
+optimizer:
+  max_stops: 3
+  three_stop_lap_step: 1      # 1 = exact; >1 coarsens the 3-stop grid (only for very long races)
+  top_k: 10
+
+agent:
+  provider: scripted          # anthropic | openai | openai_compatible | scripted (offline, no API)
+  model: null                 # e.g. claude-sonnet-5-5 ; must be set for real providers
+  base_url: null              # for openai_compatible (vLLM: http://localhost:8000/v1)
+  temperature: null           # null = provider default. Claude Sonnet 5.5 REJECTS temperature (400);
+                              # set e.g. 0.0 only for models that accept it
+  max_tool_calls: 8
+  max_tokens: 8000            # includes thinking tokens on models that think by default
+  extra_params: {}            # passed to the API as-is, e.g. {output_config: {effort: low}}
+  expose_optimizer_tool: false   # ablation: true gives the agent the optimizer as a tool
+  informative_tool_errors: false # ablation: true = malformed tool arguments get an error naming the expected
+                                 # format, and the other strategies in the call are still evaluated
+                                 # (false = raw Python exception; the Dec 3 main run used false)
+  direct_llm_context: state_and_model  # state_only | state_and_model (what the no-tool baseline sees)
+
+evaluation:
+  decision_every_n_laps: 1    # lap-by-lap replay granularity
+  start_lap: 3
+  stop_before_end: 3          # no decisions in the last N laps
+  seeds: [0, 1, 2]            # repeated LLM runs / closed-loop noise seeds
+  closed_loop_noise_sd: 0.25  # lap-time noise (s) in closed-loop simulated races
+  invalid_penalty_s: 30.0     # regret assigned to unusable decisions (~ one pit loss + margin); report sensitivity
+  results_dir: results

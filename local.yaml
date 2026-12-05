@@ -1,0 +1,6 @@
+# Local LLM via Ollama (see README section 6). Use with:  f1strat <command> --config configs/local.yaml
+# Start the server first:  OLLAMA_CONTEXT_LENGTH=16384 ollama serve
+agent:
+  provider: openai_compatible
+  model: qwen3:14b
+  base_url: http://localhost:11434/v1
