@@ -1,0 +1,29 @@
+{
+  "source": "fastf1",
+  "year": 2024,
+  "event_name": "Bahrain Grand Prix",
+  "total_laps": 57,
+  "classified_drivers": [
+    "VER",
+    "PER",
+    "SAI",
+    "LEC",
+    "RUS",
+    "NOR",
+    "HAM",
+    "PIA",
+    "ALO",
+    "STR",
+    "ZHO",
+    "MAG",
+    "RIC",
+    "TSU",
+    "ALB",
+    "HUL",
+    "OCO",
+    "GAS",
+    "BOT",
+    "SAR"
+  ],
+  "rainfall": false
+}
