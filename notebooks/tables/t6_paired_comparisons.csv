@@ -1,0 +1,9 @@
+,what it tests,n,mean_s,ci95_lo,ci95_hi,significant
+"Agent · medium effort, clear tool errors  vs  Direct LLM · medium effort",RQ1 at equal effort,344.0,-5.047462542348001,-6.114529804816974,-3.988879557173625,True
+"Agent · medium effort, clear tool errors  vs  Agent · low effort, clear tool errors","effort, agent",344.0,-3.3149253006623085,-4.466286914469774,-2.1573941974045896,True
+Direct LLM · medium effort  vs  Direct LLM · low effort (main run),"effort, direct LLM",344.0,-3.6224828049587305,-5.108728233199964,-2.152273205401367,True
+"Agent · low effort, clear tool errors  vs  Agent · low effort (main run)",clear vs raw tool errors,344.0,-0.515964488949239,-1.6760654362837197,0.7597912279381157,False
+"Agent · medium effort, clear tool errors  vs  Heuristic",best agent vs heuristic,344.0,2.622643748226163,1.7822739869083408,3.563576499621095,True
+Agent · may call the optimizer  vs  Agent · low effort (main run),ablation: optimizer tool,344.0,0.262071535977477,-0.6044412510387909,1.1378134277166472,False
+Agent · 2 tool calls instead of 8  vs  Agent · low effort (main run),ablation: tool budget,344.0,1.7390817045768003,0.3318005215951626,3.217462016419032,True
+Direct LLM · without tyre-model numbers  vs  Direct LLM · low effort (main run),ablation: no model numbers,344.0,0.25716855111014963,-1.3802802757951187,1.77186840830205,False

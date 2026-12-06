@@ -1,0 +1,12 @@
+,value
+Race,"Bahrain Grand Prix 2024, 57 laps, 20 drivers, 1,129 laps loaded (0.1% lap times missing)"
+Compounds raced,"HARD 791 laps, SOFT 338 laps"
+Non-green laps,"1, 9, 10, 11 (local yellows: kept in the replay, dropped from fitting)"
+Pit loss,"24.3 s, median of 37 green-flag stops"
+Stint limits,"SOFT 24 laps, HARD 33 laps (longest observed + 3)"
+Tyre model fit,"999 green laps, R² 0.88, residual SD 0.43 s, fuel/track effect -0.072 s per lap"
+Fresh-tyre pace,"SOFT 97.93 s, HARD 97.97 s (lap 1, reference driver)"
+Degradation,SOFT 1.02 / 2.46 / 4.22 s at age 10 / 20 / 30; HARD 0.86 / 2.01 / 3.35 s at age 10 / 20 / 30
+Held-out drivers (5-fold),lap-time MAE 0.64 s vs 1.01 s without tyre wear
+"Real strategy, remaining time","|error| per lap: median 0.18 s over 29 checks, 0.23 s median of per-driver means (10 drivers, predicting from laps 5, 15, 25)"
+Other year (2023),MAE 0.59 s after a constant 1.6 s shift
