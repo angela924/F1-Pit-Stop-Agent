@@ -1,0 +1,157 @@
+{
+  "cfg": {
+    "race": {
+      "circuit": "Bahrain",
+      "year": 2024,
+      "driver": null,
+      "total_laps": null,
+      "dry_compounds": [
+        "SOFT",
+        "MEDIUM",
+        "HARD"
+      ],
+      "require_two_compounds": true
+    },
+    "data": {
+      "source": "fastf1",
+      "cache_dir": "data/cache",
+      "processed_dir": "data/processed",
+      "drop_pit_in_out_laps": true,
+      "drop_first_lap": true,
+      "drop_non_green_laps": true,
+      "outlier_iqr_k": 3.0
+    },
+    "model": {
+      "degradation": "quadratic",
+      "fuel_effect": "fit",
+      "driver_offsets": true,
+      "pit_loss": "auto",
+      "min_laps_per_compound": 30,
+      "max_stint_laps": "auto",
+      "stint_cap_margin": 3
+    },
+    "optimizer": {
+      "max_stops": 3,
+      "three_stop_lap_step": 1,
+      "top_k": 10
+    },
+    "agent": {
+      "provider": "openai_compatible",
+      "model": "gpt-oss:20b",
+      "base_url": "http://localhost:11434/v1",
+      "temperature": null,
+      "max_tool_calls": 8,
+      "max_tokens": 8000,
+      "extra_params": {
+        "reasoning_effort": "low"
+      },
+      "expose_optimizer_tool": false,
+      "direct_llm_context": "state_and_model"
+    },
+    "evaluation": {
+      "decision_every_n_laps": 3,
+      "start_lap": 3,
+      "stop_before_end": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "closed_loop_noise_sd": 0.25,
+      "invalid_penalty_s": 30.0,
+      "results_dir": "results"
+    }
+  },
+  "drivers": [
+    "ALB",
+    "ALO",
+    "BOT"
+  ],
+  "seeds": [
+    0
+  ],
+  "methods": [
+    "optimizer",
+    "heuristic",
+    "direct",
+    "agent"
+  ],
+  "pit_loss": 24.271000000000015,
+  "model": {
+    "base": {
+      "SOFT": 97.90651884141242,
+      "HARD": 97.95416865173965
+    },
+    "lin": {
+      "SOFT": 0.09570209989786041,
+      "HARD": 0.08509108029238127
+    },
+    "quad": {
+      "SOFT": 0.001608859121369543,
+      "HARD": 0.0009783874456487953
+    },
+    "lap_coef": -0.07220100150015091,
+    "driver_offset": {
+      "ALB": 0.6691099001201484,
+      "ALO": -0.09808779927124311,
+      "BOT": 0.7480514943070705,
+      "GAS": 0.6583665290370004,
+      "HAM": -0.4628624376766126,
+      "HUL": -0.07749160916800646,
+      "LEC": -0.5959148252855404,
+      "MAG": 0.5447094857815837,
+      "NOR": -0.4890800927617731,
+      "OCO": 0.8488660996814253,
+      "PER": -0.9639986770774911,
+      "PIA": -0.4152947211464404,
+      "RIC": 0.4011761467508102,
+      "RUS": -0.5081296649816338,
+      "SAI": -0.8372454930566122,
+      "SAR": 0.83581670529661,
+      "STR": 0.07749160916800657,
+      "TSU": 0.6112693747069698,
+      "VER": -1.3365975305405247,
+      "ZHO": 0.39027416749864113
+    },
+    "residual_sd": 0.4346372639638436,
+    "n_obs": {
+      "SOFT": 274,
+      "HARD": 725
+    },
+    "std_err": {
+      "base:SOFT": 0.1271986962319389,
+      "lin:SOFT": 0.023844731818948417,
+      "quad:SOFT": 0.0011519478136952305,
+      "base:HARD": 0.08731141352471883,
+      "lin:HARD": 0.00999218722082806,
+      "quad:HARD": 0.00038329777083633985,
+      "lap_coef": 0.0010692404485038423,
+      "drv:ALO": 0.0871068674901437,
+      "drv:BOT": 0.08751342084206397,
+      "drv:GAS": 0.0883428938116732,
+      "drv:HAM": 0.08663445813265695,
+      "drv:HUL": 0.08838919197577806,
+      "drv:LEC": 0.08665554629224653,
+      "drv:MAG": 0.08706622190011475,
+      "drv:NOR": 0.08662029016057377,
+      "drv:OCO": 0.08675621297008587,
+      "drv:PER": 0.08876294741007353,
+      "drv:PIA": 0.08662115555562157,
+      "drv:RIC": 0.08843661411730935,
+      "drv:RUS": 0.0867421948672708,
+      "drv:SAI": 0.08660227544342657,
+      "drv:SAR": 0.0887910318589473,
+      "drv:STR": 0.08708065823125749,
+      "drv:TSU": 0.0869368676134795,
+      "drv:VER": 0.08947909238205026,
+      "drv:ZHO": 0.08704256449008829
+    },
+    "r2": 0.8823251292450305,
+    "meta": {
+      "degradation": "quadratic",
+      "fuel_effect": "fit",
+      "ref_driver": "ALB",
+      "race": "fastf1_2024_bahrain"
+    }
+  }
+}

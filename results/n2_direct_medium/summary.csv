@@ -1,0 +1,2 @@
+method,n_decisions,valid_rate,parse_ok_rate,mean_regret_s,penalised_rate,repaired_rate,mean_regret_unpenalised_s,median_regret_s,p90_regret_s,share_within_1s,exact_next_stop_match,mean_latency_s,mean_tool_calls,mean_strategies_evaluated,mean_tokens,mean_abs_change_pit_lap,flip_rate
+direct_llm[state_and_model],344,0.875,0.9709302325581395,8.74841560262216,0.11046511627906977,0.014534883720930232,6.109329958503342,3.9870247781773287,30.0,0.438953488372093,0.39825581395348836,63.00175610088889,0.0,0.0,11566.985465116279,7.092499999999999,0.38322233322233323
