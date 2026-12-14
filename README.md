@@ -225,17 +225,17 @@ src/f1strat/
   baselines/                direct LLM, optimizer policy, rule-of-thumb heuristic
   evaluation/               replay, closed loop, metrics, statistics, validation, figures
   cli.py                    `f1strat` command
-scripts/
-results/
-notebooks/
-data/README.md
+scripts/                    diagnose_run.py: per-decision search/selection gaps for agent runs
+results/                    all experiment outputs; results/README.md maps them to the report
+notebooks/                  analysis.ipynb -> report tables (tables/) and figures (figures/)
+data/README.md              data access (F1 TV login, OpenF1 alternative) and preprocessing
 app/streamlit_app.py        demo
 src/f1strat/doctor.py       `f1strat doctor` health check
 tests/                      unit, integration and opt-in real-data / real-LLM tests
 docs/DESIGN.md              design decisions, threats to validity
 docs/PLAN.md                timeline to Dec 15, task split, deliverable checklist
-docs/report.pdf
-docs/TA_feedback.md
+docs/report.pdf             final report
+docs/TA_feedback.md         TA feedback and how we addressed it
 ```
 
 ## 8. How the pieces fit
