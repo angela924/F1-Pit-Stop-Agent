@@ -14,7 +14,7 @@ numerical race simulator as a tool? We compare three methods lap by lap on histo
 Primary metric: **regret** = predicted remaining race time of a method's strategy − the simulator optimum for the
 same state. Supporting metrics: recommendation consistency across consecutive laps, and latency.
 
-> **Status (Nov 11).** The full pipeline is implemented and tested (66 offline tests, 93 % line coverage) on synthetic
+> **Status (Nov 11).** The full pipeline is implemented and tested (70 offline tests, 93 % line coverage) on synthetic
 > races with known ground truth and on fake versions of the FastF1, OpenF1, Claude and OpenAI APIs.
 > No real-race results or LLM results exist yet: real data must be fetched on a machine with internet access,
 > and LLM runs need an API key. Numbers produced with `provider: scripted` come from an offline stand-in,
@@ -27,10 +27,10 @@ same state. Supporting metrics: recommendation consistency across consecutive la
 Python ≥ 3.10.
 
 ```bash
-git clone <your-repo-url> f1-pitstop-agent && cd f1-pitstop-agent
+git clone https://github.com/angela924/F1-Pit-Stop-Agent f1-pitstop-agent
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e ".[all]"                               # or: pip install -r requirements.txt && pip install -e .
-pytest                                                 # 66 tests, ~20 s, no network or API key needed
+pytest                                                 # 70 tests, ~20 s, no network or API key needed
 f1strat doctor                                         # environment + pipeline health check
 ```
 
@@ -123,7 +123,7 @@ Test in this order. Each layer assumes the previous one passed.
 
 | # | Command | Needs | Time / cost | Shows |
 |---|---------|-------|-------------|-------|
-| 1 | `pytest` | nothing | ~20 s, free | all code paths work (66 tests; 4 opt-in tests skipped) |
+| 1 | `pytest` | nothing | ~20 s, free | all code paths work (70 tests; 4 opt-in tests skipped) |
 | 2 | `f1strat doctor --fetch --skip-llm` | internet | ~3 min first time, free | race downloads, fits the scope, model and simulator are plausible on real laps |
 | 3 | `F1STRAT_NETWORK=1 pytest -m network` | internet | ~10 s after step 2 | real race matches published facts (57 laps, 20 finishers, no SC, dry) |
 | 4 | `f1strat doctor --provider anthropic --model claude-sonnet-5-5` | API key | ~1 min, a few cents | the LLM answers in the right format and the agent actually calls tools |
@@ -213,11 +213,17 @@ src/f1strat/
   baselines/                direct LLM, optimizer policy, rule-of-thumb heuristic
   evaluation/               replay, closed loop, metrics, statistics, validation, figures
   cli.py                    `f1strat` command
+scripts/
+results/
+notebooks/
+data/README.md
 app/streamlit_app.py        demo
 src/f1strat/doctor.py       `f1strat doctor` health check
 tests/                      unit, integration and opt-in real-data / real-LLM tests
 docs/DESIGN.md              design decisions, threats to validity
 docs/PLAN.md                timeline to Dec 15, task split, deliverable checklist
+docs/report.pdf
+docs/TA_feedback.md
 ```
 
 ## 8. How the pieces fit
