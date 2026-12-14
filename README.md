@@ -14,11 +14,11 @@ numerical race simulator as a tool? We compare three methods lap by lap on histo
 Primary metric: **regret** = predicted remaining race time of a method's strategy − the simulator optimum for the
 same state. Supporting metrics: recommendation consistency across consecutive laps, and latency.
 
-> **Status (Nov 11).** The full pipeline is implemented and tested (70 offline tests, 93 % line coverage) on synthetic
-> races with known ground truth and on fake versions of the FastF1, OpenF1, Claude and OpenAI APIs.
-> No real-race results or LLM results exist yet: real data must be fetched on a machine with internet access,
-> and LLM runs need an API key. Numbers produced with `provider: scripted` come from an offline stand-in,
-> **not an LLM** — never report them as findings.
+> **Status (Dec 2026): complete.** The pipeline is implemented and tested (70 offline tests, 93 % line coverage).
+> The final experiments use the 2024 Bahrain GP with gpt-oss:20b served locally by Ollama
+> (`configs/local_gptoss.yaml`). Results are in `results/` (see `results/README.md`), the analysis is in
+> `notebooks/analysis.ipynb`, and the write-up is `docs/report.pdf`. Numbers produced with
+> `provider: scripted` come from an offline stand-in, **not an LLM**; never report them as findings.
 
 ---
 
@@ -27,7 +27,7 @@ same state. Supporting metrics: recommendation consistency across consecutive la
 Python ≥ 3.10.
 
 ```bash
-git clone https://github.com/angela924/F1-Pit-Stop-Agent f1-pitstop-agent
+git clone https://github.com/angela924/F1-Pit-Stop-Agent f1-pitstop-agent && cd f1-pitstop-agent
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e ".[all]"                               # or: pip install -r requirements.txt && pip install -e .
 pytest                                                 # 70 tests, ~20 s, no network or API key needed
@@ -116,6 +116,18 @@ tool calls and raw answers — use these for case studies and error analysis), `
 (paired comparisons with cluster-bootstrap CIs) and `figures/`.
 
 Any config value can be overridden with `--set key.path=value`; see `configs/default.yaml`.
+
+### Reproducing the reported results
+
+The results in `docs/report.pdf` come from two scripts using the local model (start Ollama first, see Section 6):
+
+```bash
+bash run_all.sh       # main run, four ablations, closed loop  (~11.5 h on one RTX 5080; log: run_all.log)
+bash run_night2.sh    # the n2_* runs: clear tool errors, medium reasoning effort  (~11.5 h)
+```
+
+Then run `notebooks/analysis.ipynb` top to bottom (no LLM calls) to regenerate the report's tables and figures.
+`results/README.md` lists which folder backs which table or figure.
 
 ## 5. Testing — is everything working?
 
