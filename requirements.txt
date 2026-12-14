@@ -1,0 +1,18 @@
+# Core (simulator, optimizer, evaluation) — enough to run everything offline
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7
+pyyaml>=6.0
+requests>=2.28
+
+# Historical data
+fastf1>=3.9          # 3.9+ can log in to F1 TV (required since Oct 2026)
+
+# LLM providers (install the one(s) you use)
+anthropic>=0.40
+openai>=1.40        # also used for OpenAI-compatible local servers (vLLM, Ollama)
+
+# Demo + tests
+streamlit>=1.30
+pytest>=7.4
